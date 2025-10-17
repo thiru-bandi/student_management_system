@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .error-container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .error-code {
+            font-size: 6rem;
+            font-weight: 700;
+        }
+
+        .error-message {
+            font-size: 1.5rem;
+            margin: 20px 0;
+        }
+
+        .error-description {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            color: #f0f0f0;
+        }
+
+        .btn-home {
+            display: inline-block;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #ff758c;
+            background: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-home:hover {
+            background: #ffe6eb;
+            color: #ff4f7a;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container animate__animated animate__fadeInDown">
+        <div class="error-code">⚠️</div>
+        <div class="error-message" th:text="${errorMessage}">Something went wrong!</div>
+        <div class="error-description">
+            We’re sorry, but an unexpected error occurred.<br>
+            Please try again or go back to the homepage.
+        </div>
+        <a th:href="@{/}" class="btn-home">Go back</a>
+    </div>
+</body>
+</html>

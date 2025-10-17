@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #FFF8F0; /* very light cream background */
+      font-family: Arial, sans-serif;
+    }
+
+    .course-container {
+      max-width: 1200px;
+      margin: 50px auto;
+    }
+
+    .course-card {
+      border-radius: 12px;
+      background-color: #FFF5E6; /* cream */
+      color: #333333;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .course-desc {
+      font-size: 0.95rem;
+      height: 50px;
+      overflow: hidden;
+    }
+
+    .details-card {
+      background-color: #FFEEDD; /* light peach */
+      border-left: 4px solid #FF7F50; /* coral accent */
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.5s ease;
+    }
+
+    .details-card.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .details-card h6 {
+      color: #FF7F50; /* coral title */
+      font-weight: 600;
+    }
+
+    .btn-view {
+      background-color: #FF7F50; /* coral button */
+      color: #fff;
+      font-weight: 500;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-view:hover {
+      background-color: #E66B3C; /* darker coral on hover */
+      transform: scale(1.05);
+    }
+
+    /* Add Student button animation */
+    .btn-add {
+      background-color: #FF7F50;
+      color: #fff;
+      font-weight: 500;
+      border: none;
+      animation: pulse 2s infinite;
+      transition: all 0.3s ease;
+    }
+
+    .btn-add:hover {
+      background-color: #E66B3C;
+      transform: scale(1.05);
+      animation: none; /* stop pulse on hover */
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container course-container">
+    <h2 class="text-center mb-4">Available Courses</h2>
+
+    <div class="text-end mb-3">
+      <a th:href="@{/getAddCoursePage}" class="btn btn-add">Add Course</a>
+    </div>
+      <div class="text-end mb-3">
+      <a th:href="@{/}" class="btn btn-add">Go to Dashboard</a>
+    </div>
+
+    <div class="row g-4">
+      <!-- Course 1 -->
+      <div class="col-md-3" th:each="course : ${courses}" >
+        <div class="card course-card">
+          <div class="card-body">
+            <h5 class="card-title" th:text="${course.courseName}">Java Basics</h5>
+            <p class="card-text course-desc">Learn the fundamentals of Java programming language.</p>
+            <button class="btn btn-sm btn-view mt-2" 
+        th:onclick="'toggleDetails(\'details' + ${course.id} + '\')'">
+    View Details
+</button>
+
+            <a class="btn btn-sm btn-view mt-2" th:href="@{course/delete/{id}(id=${course.id})}" >delete course</a>
+            <a th:href="@{/getUpdate/{id}(id=${course.id})}" class="btn btn-sm btn-view mt-2" >edit course</a>
+                 <a th:href="@{/showStudentByCourse/{id}(id=${course.id})}" class="btn btn-sm btn-view mt-2" >show students</a>
+           <div class="details-card" th:id="'details' + ${course.id}">
+
+              <h6 th:text="'Name :' + ${course.courseName}"></h6>
+              <p th:text="'Description :' + ${course.description}">Description: Learn fundamentals including OOP concepts.</p>
+              <p th:text="'Cost :' + ${course.cost}"></p>
+              <p th:text="'Duration :' + ${course.duration}"></p>
+              <p th:text="'Course id :' + ${course.id}"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let openDetails = null;
+    function toggleDetails(id) {
+      const detailCard = document.getElementById(id);
+
+      // Close previous details if open
+      if (openDetails && openDetails !== detailCard) {
+        openDetails.classList.remove('show');
+        setTimeout(() => { openDetails.style.display = 'none'; }, 500);
+      }
+
+      // Toggle current card
+      if (detailCard.classList.contains('show')) {
+        detailCard.classList.remove('show');
+        setTimeout(() => { detailCard.style.display = 'none'; }, 500);
+        openDetails = null;
+      } else {
+        detailCard.style.display = 'block';
+        setTimeout(() => { detailCard.classList.add('show'); }, 10);
+        openDetails = detailCard;
+      }
+    }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

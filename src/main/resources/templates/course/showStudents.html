@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Courses</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    /* ---------- Base Style ---------- */
+  /* ---------- Base Style ---------- */
+body {
+  background: radial-gradient(circle at top left, #3a1c71, #d76d77, #ffaf7b);
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  padding: 40px 20px;
+  overflow-x: hidden;
+}
+
+h2.student-name {
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 2.8rem;
+  margin-bottom: 60px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  animation: fadeInDown 1.2s ease-out;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Course Layout ---------- */
+.courses-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content:center;   /* Center horizontally ✅ */
+  align-items: center;       /* Center vertically ✅ */
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 60vh;          /* Gives enough space so content sits middle of page ✅ */
+}
+
+/* ---------- Card Design ---------- */
+.course-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  color: #fff;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.5s ease, box-shadow 0.5s ease, border 0.5s;
+  overflow: hidden;
+  animation: fadeInUp 1s ease;
+  max-width: 350px; /* ✅ Fix width expansion */
+  width: 100%;
+}
+
+.course-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.course-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 180deg, #00ffe0, #ff00ff, #ff9d00, #00ffe0);
+  transform: rotate(0deg);
+  animation: rotateGradient 5s linear infinite;
+  opacity: 0.25;
+  z-index: 0;
+}
+
+@keyframes rotateGradient {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.card-body {
+  position: relative;
+  z-index: 2;
+}
+
+.course-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+.course-info {
+  font-size: 1rem;
+  margin-bottom: 25px;
+  line-height: 1.6;
+  color: #f9f9f9;
+}
+
+/* ---------- Drop Button ---------- */
+.drop-btn {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 0, 90, 0.4);
+  transition: all 0.4s ease;
+}
+
+.drop-btn:hover {
+  transform: scale(1.08);
+  background: linear-gradient(90deg, #dd2476, #ff512f);
+  box-shadow: 0 0 25px rgba(255, 0, 120, 0.7);
+}
+
+.drop-btn:active {
+  transform: scale(0.95);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Floating Lights ---------- */
+.light {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.light1 {
+  width: 120px;
+  height: 120px;
+  top: 10%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.light2 {
+  width: 180px;
+  height: 180px;
+  bottom: 15%;
+  right: 10%;
+  animation-delay: 2s;
+}
+a{
+  text-decoration-line:none;
+}
+
+  </style>
+</head>
+<body>
+
+    <a th:href="@{/}" class="btn btn-success">dashboard</a>
+  <!-- Floating Lights -->
+  <div class="light light1"></div>
+  <div class="light light2"></div>
+
+  <!-- Student Heading -->
+  <h2 class="student-name" th:text="'✨ ' + ${name} + '✨ '"></h2>
+
+  <!-- Courses Container -->
+<div class="courses-container">
+
+  <!-- Show all enrolled courses -->
+  <div th:each="en : ${enrollement}" class="course-card">
+    <div class="card-body">
+      <div class="course-title" th:text="${en.student.name}"></div>
+      <div class="course-info">
+        <strong th:text=" 'student id : ' + ${en.student.id}"></strong><br>
+        <strong th:text="'email : ' + ${en.student.email}"></strong><br>
+         <strong th:text="'phNumber : ' + ${en.student.phNubmer}"></strong><br>
+        <strong th:text="'Enrolled on : ' + ${en.enrollDate}"></strong>
+      </div>
+      <a th:href="@{/deleteStudent/{student_id}/{course_id}(student_id=${en.student.id},course_id=${en.course.id})}" class="drop-btn animate__animated animate__pulse animate__infinite">Drop student</a>
+    </div>
+  </div>
+
+  <!-- Show message if list is empty -->
+  <div th:if="${#lists.isEmpty(enrollement)}" class="text-center text-light mt-5 animate__animated animate__fadeInUp">
+    <h4 style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; backdrop-filter: blur(8px);">
+      🚫 No students 
+    </h4>
+  </div>
+</div>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

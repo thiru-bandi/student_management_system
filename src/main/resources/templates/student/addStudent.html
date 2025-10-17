@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      font-family: 'Arial', sans-serif;
+    }
+
+    .container-card {
+      max-width: 900px;
+      margin: 60px auto;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      animation: fadeSlideIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-side, .info-side {
+      flex: 1 1 400px;
+      padding: 30px;
+    }
+
+    .info-side {
+      background-color: #6c63ff;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+   
+    .info-side h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .info-side p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    .form-side h2 {
+      color: #6c63ff;
+      font-weight: 700;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      transition: all 0.3s ease;
+      margin-bottom: 15px;
+    }
+ 
+    .form-control:focus {
+      border-color: #6c63ff;
+      box-shadow: 0 0 8px rgba(108,99,255,0.2);
+      transform: scale(1.02);
+    }
+
+    .btn-submit {
+      background-color: #6c63ff;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+      width: 100%;
+    }
+ 
+    .btn-submit:hover {
+      background-color: #574fd6;
+      transform: scale(1.05);
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+      .container-card {
+        flex-direction: column;
+      }
+
+      .info-side, .form-side {
+        padding: 25px 20px;
+      }
+    }
+    a{
+      position: relative;
+      left:-140px;
+      bottom:20px;
+      animation:btnAnimation 0.5s linear infinite;
+  
+    }
+    @keyframes btnAnimation {
+      
+      0%{
+        transform:scale(1);
+      }
+      50%{
+      
+        transform:scale(0.9);
+      }
+    } 
+     a{
+      position: relative;
+      left:-140px;
+      bottom:20px;
+      animation:btnAnimation 0.5s linear infinite;
+  
+    }
+    @keyframes btnAnimation {
+      
+      0%{
+        transform:scale(1);
+      }
+      50%{
+      
+        transform:scale(0.9);
+      }
+    } 
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="container-card">
+      <!-- Left info panel -->
+      <div class="info-side">
+       <a th:href="@{/}" class="btn btn-warning text-end">go to dashboard</a>
+        <h2>Welcome Students!</h2>
+        <p>Fill out your details to register. Our platform helps you manage your courses, assignments, and track progress easily.</p>
+        <img src="https://img.icons8.com/clouds/100/student-male.png" alt="Student" class="img-fluid mt-3">
+      </div>
+
+     
+      <!-- Right form panel -->
+     
+
+
+    <!-- Right form panel -->
+<div class="form-side">
+  <h2>Student Registration</h2>
+ 
+ 
+  <form  th:object="${student}" th:action="@{/addStudent}" method="post">
+    <!-- Full Name -->
+    <div class="mb-3">
+      <input type="text" class="form-control" id="name" placeholder="Full Name" th:field="*{name}">
+      <span class="text-danger small" id="nameHelp"  th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+    </div>
+
+    <!-- Date of Birth -->
+    <div class="mb-3">
+      <input type="date" class="form-control" id="dob" th:field="*{dob}">
+       <span class="text-danger small" id="nameHelp"  th:if="${#fields.hasErrors('dob')}" th:errors="*{dob}"></span>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <input type="email" class="form-control" id="email" placeholder="Email" th:field="*{email}">
+      <span class="text-danger small" id="nameHelp"  th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+    </div>
+
+    <!-- Phone Number -->
+    <div class="mb-3">
+      <input type="tel" class="form-control" id="phNumber" placeholder="Phone Number" th:field="*{phNubmer}">
+      <span class="text-danger small" id="nameHelp"  th:if="${#fields.hasErrors('phNubmer')}" th:errors="*{phNubmer}"></span>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-submit mt-3">Submit</button>
+  </form>
+</div>
+    
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
